@@ -13,7 +13,6 @@ terraform {
     }
   }
 
-  # CI applies this root, so state lives in the shared S3 bucket.
   backend "s3" {
     bucket       = "jkandler-terraform-state"
     key          = "stalwart-config/terraform.tfstate"
