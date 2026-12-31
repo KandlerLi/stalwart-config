@@ -1,6 +1,6 @@
 name: Security scan
 
-# Separate from checks.yml/apply.yml so a finding can never block an apply.
+# Separate from checks.yml: a finding is its own check.
 
 on:
   pull_request:
@@ -11,7 +11,6 @@ on:
 jobs:
   trivy-config:
     uses: KandlerLi/gha-common/.github/workflows/trivy-config.yml@v0.0.17
-    # Needs no AWS or cluster access, so it stays off the self-hosted runner.
     with:
       runs_on: '["ubuntu-latest"]'
     permissions:
